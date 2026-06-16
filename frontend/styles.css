@@ -203,10 +203,264 @@ h1 {
   font-size: 18px;
 }
 
+.view-toggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toggle-group {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.toggle-btn {
+  padding: 8px 16px;
+  border: 0;
+  background: #ffffff;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.toggle-btn:not(.active):hover {
+  background: #f0f4f5;
+}
+
 .berth-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(180px, 1fr));
   gap: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.berth-plan {
+  display: grid;
+  gap: 24px;
+}
+
+.plan-zone {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fbfcfc;
+}
+
+.plan-zone-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.plan-zone-title h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.plan-zone-title span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.plan-layout {
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  gap: 8px;
+  align-items: stretch;
+  min-height: 120px;
+}
+
+.plan-water,
+.plan-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.plan-water {
+  background: linear-gradient(180deg, #d4e8f0 0%, #a8c8d8 100%);
+  color: #2a5a70;
+}
+
+.plan-dock {
+  background: linear-gradient(180deg, #e8dcc8 0%, #c8b898 100%);
+  color: #5a4a30;
+}
+
+.plan-berths {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.plan-berth {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  min-height: 100px;
+  border: 2px solid transparent;
+}
+
+.plan-berth:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+}
+
+.plan-berth.available {
+  background: #e6f4ec;
+  border-color: #177245;
+}
+
+.plan-berth.occupied {
+  background: #e7eef8;
+  border-color: #245c9f;
+}
+
+.plan-berth.maintenance {
+  background: #fae9e8;
+  border-color: #b93737;
+}
+
+.plan-berth.pending {
+  background: #f8eedf;
+  border-color: #a56214;
+}
+
+.plan-berth-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.plan-berth-status {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.plan-berth.available .plan-berth-status {
+  color: var(--green);
+}
+
+.plan-berth.occupied .plan-berth-status {
+  color: var(--blue);
+}
+
+.plan-berth.maintenance .plan-berth-status {
+  color: var(--red);
+}
+
+.plan-berth.pending .plan-berth-status {
+  color: var(--amber);
+}
+
+.plan-berth-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #152629;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.plan-berth-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #152629;
+}
+
+.plan-berth:hover .plan-berth-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.plan-berth-tooltip div {
+  margin: 2px 0;
+}
+
+.plan-berth-tooltip strong {
+  color: #8fd4c8;
+  margin-right: 4px;
+}
+
+.plan-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 12px;
+  background: #fbfcfc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+}
+
+.legend-color.available {
+  background: #e6f4ec;
+  border-color: #177245;
+}
+
+.legend-color.occupied {
+  background: #e7eef8;
+  border-color: #245c9f;
+}
+
+.legend-color.maintenance {
+  background: #fae9e8;
+  border-color: #b93737;
 }
 
 .berth-card {

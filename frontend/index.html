@@ -58,9 +58,44 @@
         <section id="berths" class="section">
           <div class="section-title">
             <h2>泊位看板</h2>
-            <span id="berthHint"></span>
+            <div class="view-toggle">
+              <span id="berthHint"></span>
+              <div class="toggle-group">
+                <button class="toggle-btn active" data-view="card">卡片视图</button>
+                <button class="toggle-btn" data-view="plan">平面示意</button>
+              </div>
+            </div>
           </div>
           <div id="berthGrid" class="berth-grid"></div>
+          <div id="berthPlan" class="berth-plan hidden">
+            <div class="plan-zone">
+              <div class="plan-zone-title">
+                <h3>东岸码头</h3>
+                <span>小型游艇及中型游轮泊位</span>
+              </div>
+              <div class="plan-layout east-coast">
+                <div class="plan-water">水域</div>
+                <div class="plan-berths" id="eastBerths"></div>
+                <div class="plan-dock">岸线</div>
+              </div>
+            </div>
+            <div class="plan-zone">
+              <div class="plan-zone-title">
+                <h3>西湾游轮区</h3>
+                <span>大型游轮及豪华游艇泊位</span>
+              </div>
+              <div class="plan-layout west-bay">
+                <div class="plan-dock">岸线</div>
+                <div class="plan-berths" id="westBerths"></div>
+                <div class="plan-water">水域</div>
+              </div>
+            </div>
+            <div class="plan-legend">
+              <span class="legend-item"><span class="legend-color available"></span>可预约</span>
+              <span class="legend-item"><span class="legend-color occupied"></span>已占用</span>
+              <span class="legend-item"><span class="legend-color maintenance"></span>维护中</span>
+            </div>
+          </div>
         </section>
 
         <section class="workbench">

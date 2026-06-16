@@ -18,6 +18,7 @@ const stateLabel = {
 
 let berths = [];
 let toastTimer = null;
+let currentView = "card";
 
 function $(selector) {
   return document.querySelector(selector);
@@ -54,6 +55,37 @@ function renderSummary(summary) {
   $("#activeMaintenance").textContent = summary.activeMaintenance;
 }
 
+function renderBerthPlan(items) {
+  const eastBerths = items.filter((item) => item.zone === "东岸码头").sort((a, b) => a.name.localeCompare(b.name));
+  const westBerths = items.filter((item) => item.zone === "西湾游轮区").sort((a, b) => a.name.localeCompare(b.name));
+
+  const renderBerthCell = (item) => `
+    <div class="plan-berth ${item.status}" data-id="${item.id}">
+      <div class="plan-berth-name">${item.name}</div>
+      <div class="plan-berth-status">${stateLabel[item.status] || item.status}</div>
+      <div class="plan-berth-tooltip">
+        <div><strong>限长：</strong>${item.lengthLimit}m</div>
+        <div><strong>水深：</strong>${item.depth}m</div>
+        <div><strong>岸电：</strong>${item.power}</div>
+        <div><strong>供水：</strong>${item.water ? "可用" : "无"}</div>
+        ${item.remark ? `<div><strong>备注：</strong>${item.remark}</div>` : ""}
+      </div>
+    </div>
+  `;
+
+  $("#eastBerths").innerHTML = eastBerths.map(renderBerthCell).join("");
+  $("#westBerths").innerHTML = westBerths.map(renderBerthCell).join("");
+}
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === view);
+  });
+  $("#berthGrid").classList.toggle("hidden", view !== "card");
+  $("#berthPlan").classList.toggle("hidden", view !== "plan");
+}
+
 function renderBerths(items) {
   berths = items;
   $("#berthHint").textContent = `${items.length} 个泊位`;
@@ -72,6 +104,8 @@ function renderBerths(items) {
       `
     )
     .join("");
+
+  renderBerthPlan(items);
 
   const options = items
     .map((item) => `<option value="${item.id}">${item.name}（${stateLabel[item.status]}）</option>`)
@@ -223,6 +257,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#reservationList").addEventListener("click", handleListAction);
   $("#maintenanceList").addEventListener("click", handleListAction);
   $("#refreshBtn").addEventListener("click", () => loadData().then(() => showToast("数据已刷新")));
+
+  document.querySelectorAll(".toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
   setDefaultDates();
 
   try {
